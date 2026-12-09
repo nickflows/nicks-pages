@@ -1,10 +1,10 @@
-// Encrypts data/options.json -> data/options.enc.json.
+// Encrypts data/places.json -> data/places.enc.json.
 // Usage: PAGES_PASSWORD='...' node scripts/encrypt.mjs   (or run without it to be prompted)
 import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline/promises";
 
-const SRC = new URL("../data/options.json", import.meta.url);
-const OUT = new URL("../data/options.enc.json", import.meta.url);
+const SRC = new URL("../data/places.json", import.meta.url);
+const OUT = new URL("../data/places.enc.json", import.meta.url);
 const ITERATIONS = 600_000;
 
 async function getPassword() {
@@ -43,4 +43,4 @@ await writeFile(
   OUT,
   JSON.stringify({ iterations: ITERATIONS, salt: b64(salt), iv: b64(iv), ciphertext: b64(ciphertext) }, null, 2) + "\n"
 );
-console.log("Wrote data/options.enc.json");
+console.log("Wrote data/places.enc.json");

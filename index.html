@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Nick's Pages</title>
+  <title>Seattle winter spots</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <section id="lock" class="lock">
     <form id="unlock-form" class="lock-card">
-      <h1>Nick's Pages</h1>
+      <h1>Seattle winter spots</h1>
       <p class="muted">This page is password protected.</p>
       <input id="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required autofocus />
       <button type="submit" id="unlock-btn">Unlock</button>
@@ -22,27 +22,51 @@
     <header>
       <h1 id="title"></h1>
       <p id="subtitle"></p>
-      <button id="lock-btn" class="link-btn">Lock</button>
+      <p id="meta" class="muted small"></p>
     </header>
 
     <main>
-      <nav id="categories" class="chips" aria-label="Categories"></nav>
+      <section class="note" aria-labelledby="hours-heading">
+        <h2 id="hours-heading">Hours note</h2>
+        <div id="hours-note"></div>
+      </section>
 
-      <input id="search" type="search" placeholder="Search options…" aria-label="Search options" />
+      <section aria-labelledby="start-heading">
+        <h2 id="start-heading">Start here</h2>
+        <ul id="start-here" class="start"></ul>
+        <div id="start-notes" class="muted"></div>
+      </section>
 
-      <section id="options" class="grid" aria-live="polite"></section>
+      <section class="filters" aria-label="Filters">
+        <div>
+          <h3>Category</h3>
+          <div id="category-filter" class="chips"></div>
+        </div>
+        <div>
+          <h3>Area</h3>
+          <div id="area-filter" class="chips"></div>
+        </div>
+        <div class="picks-bar">
+          <button id="picks-toggle" class="chip" aria-pressed="false">★ My picks (0)</button>
+          <button id="share-picks" class="link-btn" hidden>Copy link to my picks</button>
+          <span id="share-status" class="muted small" role="status"></span>
+        </div>
+      </section>
 
-      <p id="empty" class="muted" hidden>No options match your selection.</p>
+      <p id="count" class="muted small" aria-live="polite"></p>
+      <div id="list"></div>
+      <p id="empty" class="muted" hidden>No places match these filters.</p>
+
+      <footer>
+        <h2>Event calendars</h2>
+        <ul id="calendars" class="calendars"></ul>
+        <p id="left-off" class="muted small"></p>
+        <h2>Source note</h2>
+        <p id="source-note" class="muted small"></p>
+        <button id="lock-btn" class="link-btn">Lock page</button>
+      </footer>
     </main>
   </div>
-
-  <dialog id="detail">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-    <h2 id="detail-title"></h2>
-    <div id="detail-tags" class="tags"></div>
-    <p id="detail-body"></p>
-    <ul id="detail-links" class="links"></ul>
-  </dialog>
 
   <script src="app.js"></script>
 </body>
