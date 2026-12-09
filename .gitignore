@@ -1,0 +1,3 @@
+# Plaintext content stays local; only the encrypted file is published.
+data/options.json
+.DS_Store

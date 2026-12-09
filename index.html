@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Nick's Pages</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="lock" class="lock">
+    <form id="unlock-form" class="lock-card">
+      <h1>Nick's Pages</h1>
+      <p class="muted">This page is password protected.</p>
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required autofocus />
+      <button type="submit" id="unlock-btn">Unlock</button>
+      <p id="lock-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <button id="lock-btn" class="link-btn">Lock</button>
+    </header>
+
+    <main>
+      <nav id="categories" class="chips" aria-label="Categories"></nav>
+
+      <input id="search" type="search" placeholder="Search options…" aria-label="Search options" />
+
+      <section id="options" class="grid" aria-live="polite"></section>
+
+      <p id="empty" class="muted" hidden>No options match your selection.</p>
+    </main>
+  </div>
+
+  <dialog id="detail">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2 id="detail-title"></h2>
+    <div id="detail-tags" class="tags"></div>
+    <p id="detail-body"></p>
+    <ul id="detail-links" class="links"></ul>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
