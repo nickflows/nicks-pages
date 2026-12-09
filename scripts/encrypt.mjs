@@ -18,8 +18,8 @@ async function getPassword() {
 const b64 = (buf) => Buffer.from(buf).toString("base64");
 
 const password = await getPassword();
-if (password.length < 8) {
-  console.error("Use a password of at least 8 characters.");
+if (!password) {
+  console.error("Password can't be empty.");
   process.exit(1);
 }
 
